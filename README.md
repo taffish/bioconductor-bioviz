@@ -1,32 +1,41 @@
-# taf-bioconductor-bioviz
+# Bioconductor BioViz
 
-A curated R/Bioconductor environment for static biological figures, with
-`bioviz-tree` for Newick trees. This is not the complete Bioconductor catalog
-or a tree-inference pipeline.
+Plot a Newick tree with tip labels and colors drawn from your own tables.
 
-## Identity and installation
+> If you use TAFFISH in your research, please [cite the TAFFISH paper](https://doi.org/10.1093/bioinformatics/btag825).
 
-- App: `bioconductor-bioviz 3.24-r1`; command: `taf-bioconductor-bioviz`.
-- Image: `ghcr.io/taffish/bioconductor-bioviz:3.24-r1`.
-- Runtime: Bioconductor `3.24`, R `4.6.2`; helper CLI `0.2.0`.
-- Platforms: native `linux/amd64` and `linux/arm64`.
-- Required host software: TAFFISH and a configured Docker, Podman or Apptainer
-  backend. No host R installation is required.
+**TAFFISH Tool** · `bioconductor-bioviz` · `3.24-r1` · [Upstream](https://bioconductor.org/) · [TAFFISH Hub](https://taffish.github.io/en/apps/bioconductor-bioviz/3.24-r1/)
+
+**[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
+
+## Installation
+
+New to TAFFISH? [Install TAFFISH](https://github.com/taffish/taffish-docs/blob/main/en/quick-start.en.md#install-taffish) and prepare a supported container backend first.
+
+Container platforms: `linux/amd64`, `linux/arm64`.
 
 ```sh
-taf install bioconductor-bioviz
-taf-bioconductor-bioviz --help
-taf-bioconductor-bioviz --version
-taf-bioconductor-bioviz Rscript --version
-taf-bioconductor-bioviz bioviz-runtime-info
+taf update
+taf install bioconductor-bioviz 3.24-r1
 ```
 
-The wrapper version describes the app. `bioviz-runtime-info` prints the actual
-R, Bioconductor and main package versions. The wrapper supports command mode:
-always use `Rscript script.R`, not a bare script filename. `--compile` prints
-the generated command without executing it.
+## Quick Start
 
-## Plot a tree
+Place `tree.nwk`, `metadata.tsv` and `labels.tsv` in a writable directory. Key both tables by the original tip IDs, include a `group` column in the metadata and use a new or empty `plots/` directory.
+
+```sh
+taf-bioconductor-bioviz-v3.24-r1 bioviz-tree --tree tree.nwk \
+  --metadata metadata.tsv --label-map labels.tsv --color-by group \
+  --layout rectangular --formats pdf,png,svg --outdir plots
+```
+
+Open `plots/tree.pdf` and check `plots/tree_tip_annotations.tsv` for unmatched tips or missing metadata. PNG and SVG copies are also available.
+
+## Usage
+
+Use `bioviz-tree` for a single tree or `Rscript` for a custom plotting script.
+
+### Plot a tree
 
 ```sh
 taf-bioconductor-bioviz bioviz-tree --tree tree.nwk \
@@ -62,7 +71,7 @@ branch-length units, not support or time. Use `--scale-bar none` to suppress it.
 `--label-offset` and `--right-padding` override automatic sizing.
 Run `taf-bioconductor-bioviz bioviz-tree --help` for the complete options.
 
-## Paths, custom R and quoting
+### Paths, custom R and quoting
 
 Run in a writable working directory. TAFFISH compiles arguments into shell
 code; preserve literal shell quotes around a path/title that contains spaces:
@@ -78,7 +87,17 @@ reach the generated command. For complicated expressions, put R code in a file
 and invoke explicit `Rscript`, rather than embedding several levels of `-e`
 quoting. Treat scripts and shell arguments as trusted code, not untrusted input.
 
-## Outputs, overwrite and retry
+### TAFFISH help
+
+```sh
+taf-bioconductor-bioviz-v3.24-r1 --help
+```
+
+See [this release on TAFFISH Hub](https://taffish.github.io/en/apps/bioconductor-bioviz/3.24-r1/) for the original help and, where available, structured guides, parameters and command previews.
+
+## Inputs and Outputs
+
+### Outputs, overwrite and retry
 
 The requested formats create `tree.pdf`, `tree.png`, `tree.svg`. Each run
 also writes `tree_plot_summary.tsv`, `tree_tip_annotations.tsv`,
@@ -95,7 +114,46 @@ an error or Ctrl-C can leave partial outputs, and an old manifest is not a
 completion marker for a failed overwrite. Retry in a fresh directory and check
 the exit status. There is no resume or automatic deletion facility.
 
-## Resources and backends
+## Technical Details
+
+Release: [v3.24-r1](https://github.com/taffish/bioconductor-bioviz/tree/v3.24-r1) · [Package manifest](https://github.com/taffish/bioconductor-bioviz/blob/daa66553bbd30ffb092f4975038707664a6543c8/taffish.toml) · Image: `ghcr.io/taffish/bioconductor-bioviz:3.24-r1`
+
+<details>
+<summary>Package overview</summary>
+
+A curated R/Bioconductor environment for static biological figures, with
+`bioviz-tree` for Newick trees. This is not the complete Bioconductor catalog
+or a tree-inference pipeline.
+
+</details>
+
+<details>
+<summary>Identity and installation</summary>
+
+- App: `bioconductor-bioviz 3.24-r1`; command: `taf-bioconductor-bioviz`.
+- Image: `ghcr.io/taffish/bioconductor-bioviz:3.24-r1`.
+- Runtime: Bioconductor `3.24`, R `4.6.2`; helper CLI `0.2.0`.
+- Platforms: native `linux/amd64` and `linux/arm64`.
+- Required host software: TAFFISH and a configured Docker, Podman or Apptainer
+  backend. No host R installation is required.
+
+```sh
+taf install bioconductor-bioviz
+taf-bioconductor-bioviz --help
+taf-bioconductor-bioviz --version
+taf-bioconductor-bioviz Rscript --version
+taf-bioconductor-bioviz bioviz-runtime-info
+```
+
+The wrapper version describes the app. `bioviz-runtime-info` prints the actual
+R, Bioconductor and main package versions. The wrapper supports command mode:
+always use `Rscript script.R`, not a bare script filename. `--compile` prints
+the generated command without executing it.
+
+</details>
+
+<details>
+<summary>Resources and backends</summary>
 
 The image includes `ape`, `treeio`, `ggtree`, `tidytree`, `ggplot2`,
 `svglite`, `ragg`, `ggrepel`, `patchwork`, `cowplot`, `scales`,
@@ -140,7 +198,10 @@ SELinux sites must arrange a suitable read-only label; do not disable isolation
 or recursively relabel shared data as a workaround. Output belongs in the
 user's writable working directory, not the image library or shared input root.
 
-## Figures and service boundary
+</details>
+
+<details>
+<summary>Figures and service boundary</summary>
 
 Open PDF/PNG/SVG on the host. There is no HTML dashboard, browser port or GUI
 launcher. The official base contains RStudio/Shiny-related components, but this
@@ -154,7 +215,10 @@ Base R PDF devices have more limited Unicode handling than PNG/SVG; custom R
 scripts can select an appropriate font and device. A successful exit alone does
 not prove every glyph is displayed correctly.
 
-## Build and reproducibility
+</details>
+
+<details>
+<summary>Build and reproducibility</summary>
 
 The Dockerfile uses the official `RELEASE_3_24` multi-platform digest
 `sha256:4d674c1916aecfe940d95a8135fa67f2529aa431364fb3b7ff2d23a52a8ed363`.
@@ -178,7 +242,15 @@ R plotting packages and small helpers account for about 155 MB on that platform.
 Keeping the established official-base route preserves its tested R/system
 integration; this app does not claim a minimal R-only distribution.
 
-## Upstream, citation and licenses
+</details>
+
+## License and Citation
+
+TAFFISH packaging: `Apache-2.0`.
+
+Upstream license information: Multiple open-source licenses across Bioconductor, CRAN, R, and system packages.
+
+### Upstream, citation and licenses
 
 - [Bioconductor 3.24 release](https://bioconductor.org/news/bioc_3_24_release/)
 - [Installation](https://bioconductor.org/install/)
@@ -191,3 +263,7 @@ inherited components retain their own licenses, recorded in the image inventory
 and installed package metadata. No wrapper license supersedes them. Users must
 check separately the permissions for their trees, annotations, fonts and other
 input assets.
+
+### Citing TAFFISH
+
+Han K et al. [TAFFISH: shell-native command-level reproducibility for bioinformatics](https://doi.org/10.1093/bioinformatics/btag825). *Bioinformatics*. 2026;42(12):btag825.
