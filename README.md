@@ -2,9 +2,14 @@
 
 Plot a Newick tree with tip labels and colors drawn from your own tables.
 
-> If you use TAFFISH in your research, please [cite the TAFFISH paper](https://doi.org/10.1093/bioinformatics/btag825).
+[TAFFISH](https://taffish.com) assembles and maintains the bioconductor-bioviz environment. [Bioconductor](https://bioconductor.org/) and the bundled packages are developed by their respective authors.
 
-**TAFFISH Tool** · `bioconductor-bioviz` · `3.24-r1` · [Upstream](https://bioconductor.org/) · [TAFFISH Hub](https://taffish.github.io/en/apps/bioconductor-bioviz/3.24-r1/)
+> If you find TAFFISH useful in your research, please [cite our paper](https://doi.org/10.1093/bioinformatics/btag825).
+
+**TAFFISH Tool** · `bioconductor-bioviz` · `3.24-r1`
+
+📖 **Usage guide** — Explore commands and parameters on [TAFFISH Hub](https://taffish.github.io/en/apps/bioconductor-bioviz/3.24-r1/).\
+📦 **Container images** — Available on [Docker Hub](https://hub.docker.com/r/taffish/bioconductor-bioviz) and [GHCR](https://github.com/taffish/bioconductor-bioviz/pkgs/container/bioconductor-bioviz).
 
 **[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
 
