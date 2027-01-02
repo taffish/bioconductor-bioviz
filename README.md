@@ -8,7 +8,7 @@ Plot a Newick tree with tip labels and colors drawn from your own tables.
 
 **TAFFISH Tool** · `bioconductor-bioviz` · `3.24-r1`
 
-📖 **Usage guide** — Explore commands and parameters on [TAFFISH Hub](https://taffish.github.io/en/apps/bioconductor-bioviz/3.24-r1/).\
+📖 **Usage guide** — See how to install and use this version on [TAFFISH Hub](https://taffish.github.io/en/apps/bioconductor-bioviz/3.24-r1/).\
 📦 **Container images** — Available on [Docker Hub](https://hub.docker.com/r/taffish/bioconductor-bioviz) and [GHCR](https://github.com/taffish/bioconductor-bioviz/pkgs/container/bioconductor-bioviz).
 
 **[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
